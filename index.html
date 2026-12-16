@@ -36,9 +36,6 @@ a{color:var(--sea)}
 .count .l{font:600 15px var(--font-b);color:var(--on-deep-accent);text-transform:uppercase;letter-spacing:.1em;padding-bottom:10px}
 .pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
 .pills span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;font-size:15px;color:#fff;background:rgba(13,31,43,.45)}
-body:not([data-tab="inicio"]) .hero{padding:26px 0 24px}
-body:not([data-tab="inicio"]) .hero h1{font-size:clamp(34px,7vw,56px);margin:8px 0 0}
-body:not([data-tab="inicio"]) .hero p,body:not([data-tab="inicio"]) .count,body:not([data-tab="inicio"]) .pills{display:none}
 
 /* Pestañas */
 .tabs{position:sticky;top:0;z-index:10;background:var(--deep);border-bottom:3px solid var(--race)}
@@ -284,7 +281,6 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
 (function(){
   var ids=['inicio','carrera','traslados','itinerario','hoteles','presupuesto','reservas'];
   var titles={inicio:null,carrera:'La carrera',traslados:'Traslados',itinerario:'Itinerario',hoteles:'Hoteles',presupuesto:'Presupuesto',reservas:'Reservas'};
-  var h1=document.querySelector('.hero h1'),h1home=h1.innerHTML;
   function show(){
     var id=(location.hash||'').replace('#','');
     if(ids.indexOf(id)<0)id='inicio';
@@ -293,7 +289,6 @@ footer{padding:0 0 56px;color:var(--muted);font-size:14px}
     document.querySelectorAll('.tabs a').forEach(function(a){
       if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current');
     });
-    h1.innerHTML=id==='inicio'?h1home:'Lima <span>21K</span> · '+titles[id];
     window.scrollTo(0,0);
   }
   window.addEventListener('hashchange',show);
