@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lima 21K y Machu Picchu</title>
+<meta name="claude:search" content="Sitio de viaje con pestañas para una media maratón en Lima (21K Lima 42K, 23 de mayo de 2027) y una escapada a Machu Picchu y Cusco. Tiene cuenta regresiva, datos de la carrera, traslados, itinerario de 9 días, hoteles, presupuesto por persona y checklist de reservas. Estilo editorial deportivo, en español, con banner con foto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout: banner con foto con foto + barra de pestañas fija + una sección por pestaña */
+:root{--bg:#eef2f4;--surface:#fff;--ink:#10222e;--muted:#52656f;--line:#d3dde2;--sea:#0b6e8a;--race:#e8472a;--lima:#0b6e8a;--valle:#5d8228;--cusco:#b4562a;--deep:#0d1f2b;--on-deep:#fff;--on-deep-soft:#d3e2e9;--on-deep-accent:#8fd3e8;--font-d:'Barlow Condensed','Arial Narrow',sans-serif;--font-b:'Barlow',system-ui,sans-serif;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1a22;--surface:#142832;--ink:#e8f0f3;--muted:#a3b7c1;--line:#26414d;--sea:#4cb8d6;--race:#ff6b4a;--lima:#4cb8d6;--valle:#9bc65a;--cusco:#e8895a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0c1a22;--surface:#142832;--ink:#e8f0f3;--muted:#a3b7c1;--line:#26414d;--sea:#4cb8d6;--race:#ff6b4a;--lima:#4cb8d6;--valle:#9bc65a;--cusco:#e8895a;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--font-b)}
+h1,h2,h3{font-family:var(--font-d);text-wrap:balance;margin:0;line-height:1}
+a{color:var(--sea)}
+:focus-visible{outline:3px solid var(--race);outline-offset:2px}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Banner */
+.hero{position:relative;overflow:hidden;background:var(--deep);color:var(--on-deep);padding:44px 0 40px;isolation:isolate}
+.hero .ph,.hero .ph svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .ph{z-index:-3}
+.hero .photo{position:absolute;inset:0;z-index:-2;background:url(hero.jpg) 70% center/cover no-repeat;filter:none}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(13,31,43,.9) 0%,rgba(13,31,43,.74) 42%,rgba(13,31,43,.2) 75%,rgba(13,31,43,.04) 100%)}
+.hero .tag{font:600 14px var(--font-b);letter-spacing:.14em;text-transform:uppercase;color:var(--on-deep-accent)}
+.hero h1{font-size:clamp(52px,12vw,116px);font-weight:800;text-transform:uppercase;margin:14px 0 10px;letter-spacing:-.01em;color:#fff}
+.hero h1 span{color:var(--race)}
+.hero p{max-width:56ch;color:var(--on-deep-soft);margin:0 0 26px}
+.count{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end}
+.count .n{font:800 clamp(64px,14vw,120px)/0.9 var(--font-d);color:#fff;font-variant-numeric:tabular-nums}
+.count .l{font:600 15px var(--font-b);color:var(--on-deep-accent);text-transform:uppercase;letter-spacing:.1em;padding-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px}
+.pills span{border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:6px 14px;font-size:15px;color:#fff;background:rgba(13,31,43,.45)}
+body:not([data-tab="inicio"]) .hero{padding:26px 0 24px}
+body:not([data-tab="inicio"]) .hero h1{font-size:clamp(34px,7vw,56px);margin:8px 0 0}
+body:not([data-tab="inicio"]) .hero p,body:not([data-tab="inicio"]) .count,body:not([data-tab="inicio"]) .pills{display:none}
+
+/* Pestañas */
+.tabs{position:sticky;top:0;z-index:10;background:var(--deep);border-bottom:3px solid var(--race)}
+.tabs .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;color:var(--on-deep-soft);text-decoration:none;font:700 17px var(--font-d);letter-spacing:.08em;text-transform:uppercase;padding:14px 16px;border-bottom:4px solid transparent;margin-bottom:-3px}
+.tabs a:hover{color:#fff}
+.tabs a[aria-current="page"]{color:#fff;border-bottom-color:var(--race)}
+
+/* Secciones */
+section.tab{display:none;padding:40px 0 56px}
+section.tab.on{display:block}
+.sh{display:flex;align-items:baseline;gap:14px;margin-bottom:22px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sh .k{font:700 18px var(--font-d);color:var(--race);letter-spacing:.06em;white-space:nowrap}
+.sh h2{font-size:clamp(34px,6vw,52px);font-weight:800;text-transform:uppercase}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px 18px}
+.tile .t{font:600 13px var(--font-b);text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.tile .v{font:700 30px/1.1 var(--font-d);margin-top:6px}
+.tile .s{font-size:15px;color:var(--muted);margin-top:4px}
+a.card{text-decoration:none;color:var(--ink);display:block;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);border-color:var(--race)}
+a.card .go{display:block;margin-top:10px;font:700 16px var(--font-d);letter-spacing:.08em;text-transform:uppercase;color:var(--race)}
+.prof{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;margin-top:14px}
+.prof h3{font-size:24px;text-transform:uppercase;margin-bottom:4px}
+.prof p{margin:0 0 10px;color:var(--muted);font-size:15px}
+.prof svg{width:100%;height:auto;display:block}
+.prof text{fill:var(--ink);font:600 13px var(--font-b)}
+.prof .mut{fill:var(--muted);font-weight:500;font-size:12px}
+.note{margin-top:14px;padding:12px 16px;border-left:4px solid var(--race);background:var(--surface);border-radius:0 8px 8px 0;font-size:16px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600;padding:10px 18px;border-radius:6px;font-size:16px;border:2px solid var(--ink)}
+.btn.alt{background:transparent;color:var(--ink)}
+.btn:hover{background:var(--race);color:#fff;border-color:var(--race)}
+
+.route{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;counter-reset:s;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.step{padding:18px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);margin:-1px -1px 0 0}
+.step::before{counter-increment:s;content:counter(s);font:800 34px/1 var(--font-d);color:var(--race)}
+.step b{display:block;font:700 22px/1.1 var(--font-d);text-transform:uppercase;margin:6px 0 4px}
+.step span{font-size:15px;color:var(--muted)}
+
+.tl{display:grid;gap:14px}
+.day{display:grid;grid-template-columns:92px 1fr;gap:16px;background:var(--surface);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:8px;padding:16px 18px}
+.day .d{font:800 44px/0.9 var(--font-d);color:var(--c)}
+.day .d small{display:block;font:600 13px var(--font-b);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.day h3{font-size:27px;text-transform:uppercase;margin-bottom:6px}
+.day p{margin:0}
+.day .where{display:inline-block;margin-top:10px;font:600 13px var(--font-b);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.day.race{background:var(--deep);color:var(--on-deep);border-color:#3b5a69;border-left-color:var(--race)}
+.day.race .d{color:#ff7a5c}
+.day.race h3{color:#fff}
+.day.race .d small{color:var(--on-deep-accent)}
+.day.race p{color:var(--on-deep-soft)}
+.day.race .where{color:#ff9a82}
+.leg{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 16px;font-size:15px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+@media (max-width:560px){.day{grid-template-columns:1fr;gap:8px}.day .d{font-size:36px}.day .d small{display:inline;margin-left:10px}}
+
+.hot{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hc{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px}
+.hc .city{font:700 15px var(--font-d);letter-spacing:.1em;text-transform:uppercase;color:var(--sea)}
+.hc .zone{font-size:15px;color:var(--muted);margin-bottom:12px}
+.ho{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.ho b{font:700 22px var(--font-d);text-transform:uppercase}
+.ho span{font:700 22px var(--font-d);white-space:nowrap;font-variant-numeric:tabular-nums}
+.ho small{display:block;font:400 14px var(--font-b);color:var(--muted)}
+
+.bt{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 18px;overflow-x:auto}
+.br{display:grid;grid-template-columns:minmax(150px,1.2fr) minmax(140px,2fr) 118px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);min-width:480px}
+.br:last-child{border-bottom:0}
+.br b{display:block;font-weight:600;line-height:1.25}
+.br small{color:var(--muted);font-size:14px}
+.bar{position:relative;height:14px;background:var(--bg);border-radius:7px}
+.bar i{position:absolute;top:0;bottom:0;background:var(--sea);border-radius:7px;min-width:6px}
+.br .m{text-align:right;font:700 20px var(--font-d);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 20px;margin-top:14px;background:var(--deep);color:var(--on-deep);border:1px solid #3b5a69;border-radius:8px;padding:20px 22px}
+.tot .a{font:700 18px var(--font-d);letter-spacing:.1em;text-transform:uppercase;color:var(--on-deep-accent)}
+.tot .b{font:800 clamp(30px,6.5vw,56px)/1 var(--font-d);font-variant-numeric:tabular-nums;color:#fff}
+.tot small{flex-basis:100%;color:var(--on-deep-soft);font-size:15px}
+
+.ck{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ck li{background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.ck label{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;cursor:pointer}
+.ck input{width:22px;height:22px;margin-top:2px;accent-color:var(--race);flex:none}
+.ck b{display:block;font-weight:600}
+.ck span{font-size:15px;color:var(--muted)}
+.ck input:checked + div b{text-decoration:line-through;color:var(--muted)}
+footer{padding:0 0 56px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body data-tab="inicio">
+
+<header class="hero">
+  <div class="ph" aria-hidden="true">
+    <!-- Fondo monocromo de respaldo (cordillera). Si existe hero.jpg se muestra encima, en blanco y negro. -->
+    <svg viewBox="0 0 1200 400" preserveAspectRatio="xMidYMid slice">
+      <rect width="1200" height="400" fill="#16303f"/>
+      <path d="M0,260 L140,180 L230,230 L380,120 L470,200 L600,90 L700,190 L820,140 L940,220 L1080,150 L1200,210 L1200,400 L0,400Z" fill="#244657"/>
+      <path d="M0,320 L120,260 L260,300 L420,210 L560,290 L700,230 L860,300 L1000,250 L1200,310 L1200,400 L0,400Z" fill="#1c3a49"/>
+      <path d="M0,370 L200,330 L420,360 L650,320 L900,360 L1200,330 L1200,400 L0,400Z" fill="#12293a"/>
+    </svg>
+  </div>
+  <div class="photo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="tag">Viernes 21 al sábado 29 de mayo de 2027</div>
+    <h1>Lima <span>21K</span><br>y Machu Picchu</h1>
+    <p>Media maratón en Miraflores el domingo, después Valle Sagrado, Machu Picchu y Cusco con las piernas sueltas. Buenos Aires ida y vuelta, 9 días.</p>
+    <div class="count">
+      <div class="n" id="dias">159</div>
+      <div class="l">días para la largada<br>dom 23/5, 06:00 h</div>
+    </div>
+    <div class="pills"><span>3 noches Lima</span><span>1 noche Aguas Calientes</span><span>4 noches Cusco</span><span>USD 1.515 – 2.260 por persona</span></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#inicio">Inicio</a>
+    <a href="#carrera">Carrera</a>
+    <a href="#traslados">Traslados</a>
+    <a href="#itinerario">Itinerario</a>
+    <a href="#hoteles">Hoteles</a>
+    <a href="#presupuesto">Presupuesto</a>
+    <a href="#reservas">Reservas</a>
+  </div>
+</nav>
+
+<main>
+<section class="tab" id="inicio"><div class="wrap">
+  <div class="sh"><span class="k">KM 00</span><h2>Lo esencial</h2></div>
+  <div class="tiles">
+    <a class="tile card" href="#carrera"><div class="t">Carrera</div><div class="v">Dom 23/5/2027</div><div class="s">21K Lima 42K, largada 06:00 en Parque Kennedy</div><span class="go">Ver datos →</span></a>
+    <a class="tile card" href="#traslados"><div class="t">Traslados</div><div class="v">Vuelo, van, tren, bus</div><div class="s">De Lima a Machu Picchu en 4 tramos</div><span class="go">Ver ruta →</span></a>
+    <a class="tile card" href="#itinerario"><div class="t">Itinerario</div><div class="v">9 días</div><div class="s">Del vie 21 al sáb 29 de mayo</div><span class="go">Ver días →</span></a>
+    <a class="tile card" href="#hoteles"><div class="t">Hoteles</div><div class="v">8 noches</div><div class="s">3 Lima, 1 Aguas Calientes, 4 Cusco</div><span class="go">Ver opciones →</span></a>
+    <a class="tile card" href="#presupuesto"><div class="t">Presupuesto</div><div class="v">USD 1.515 – 2.260</div><div class="s">Por persona, desde Buenos Aires</div><span class="go">Ver detalle →</span></a>
+    <a class="tile card" href="#reservas"><div class="t">Reservas</div><div class="v">6 pendientes</div><div class="s">Checklist con fechas clave</div><span class="go">Ver checklist →</span></a>
+  </div>
+</div></section>
+
+<section class="tab" id="carrera"><div class="wrap">
+  <div class="sh"><span class="k">KM 05</span><h2>La carrera</h2></div>
+  <div class="tiles">
+    <div class="tile"><div class="t">Evento</div><div class="v">21K adidas Rímac Lima 42K</div></div>
+    <div class="tile"><div class="t">Fecha y largada</div><div class="v">Dom 23/5/2027</div><div class="s">~06:00 a. m., Parque Kennedy, Miraflores</div></div>
+    <div class="tile"><div class="t">Inscripción</div><div class="v">S/ 239</div><div class="s">~USD 65–70 con cargo de servicio</div></div>
+    <div class="tile"><div class="t">Recorrido</div><div class="v">Ida y vuelta</div><div class="s">Miraflores, San Isidro, Lince y Cercado de Lima. Circuito certificado.</div></div>
+  </div>
+  <div class="prof">
+    <h3>Cómo se corre</h3>
+    <p>Esquema ilustrativo del perfil, sin escala vertical exacta.</p>
+    <svg viewBox="0 0 640 190" role="img" aria-label="Perfil esquemático: falso llano ascendente los primeros 8 kilómetros, regreso en bajada con un repecho corto en el kilómetro 18,3">
+      <line x1="20" y1="150" x2="620" y2="150" stroke="var(--line)" stroke-width="2"/>
+      <path d="M20,110 L249,92 L320,90 L520,128 L535,126 L543,114 L552,126 L620,110 L620,150 L20,150 Z" fill="var(--sea)" opacity=".16"/>
+      <path d="M20,110 L249,92 L320,90 L520,128 L535,126 L543,114 L552,126 L620,110" fill="none" stroke="var(--sea)" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="543" cy="114" r="6" fill="var(--race)"/>
+      <text x="20" y="172">Km 0 · Parque Kennedy</text>
+      <text x="249" y="76" text-anchor="middle">Km 8 · Paseo de los Héroes Navales</text>
+      <text x="175" y="132" text-anchor="middle" class="mut">+55 m en falso llano</text>
+      <text x="410" y="124" text-anchor="middle" class="mut">−85 m por Av. Arequipa</text>
+      <text x="543" y="98" text-anchor="middle">Km 18,3 · Puente Villena</text>
+      <text x="620" y="172" text-anchor="end">Km 21 · Calle Diagonal</text>
+    </svg>
+  </div>
+  <div class="note">La inscripción es personal e intransferible, sin cambios de datos ni reembolsos. Cuidado con los datos al cargarla. Para el retiro del kit en la Expo Maratón llevá pasaporte o DNI.</div>
+  <div class="links">
+    <a class="btn" href="https://lima42k.com.pe/" target="_blank" rel="noopener">Lima 42K</a>
+    <a class="btn alt" href="https://www.eventrid.pe/" target="_blank" rel="noopener">Eventrid</a>
+  </div>
+</div></section>
+
+<section class="tab" id="traslados"><div class="wrap">
+  <div class="sh"><span class="k">KM 10</span><h2>Lima a Machu Picchu</h2></div>
+  <div class="route">
+    <div class="step"><b>Vuelo Lima–Cusco</b><span>1 h 20 min, directo</span></div>
+    <div class="step"><b>Van a Ollantaytambo</b><span>1 h 45 min desde el aeropuerto. Baja a 2.792 m, así evitás el mal de altura.</span></div>
+    <div class="step"><b>Tren a Aguas Calientes</b><span>1 h 30 min con PeruRail o Inca Rail</span></div>
+    <div class="step"><b>Bus a la ciudadela</b><span>30 min con Consettur, USD 24 ida y vuelta</span></div>
+  </div>
+  <div class="note">Dejá el equipaje grande en custodia en Cusco y viajá a Machu Picchu solo con mochila de mano (5 a 8 kg).</div>
+</div></section>
+
+<section class="tab" id="itinerario"><div class="wrap">
+  <div class="sh"><span class="k">KM 15</span><h2>Día por día</h2></div>
+  <div class="leg"><span><i style="background:var(--lima)"></i>Lima</span><span><i style="background:var(--valle)"></i>Valle Sagrado</span><span><i style="background:var(--cusco)"></i>Cusco</span></div>
+  <div class="tl">
+    <article class="day" style="--c:var(--lima)"><div class="d">1<small>Vie 21/5</small></div><div><h3>Llegada a Lima</h3><p>Traslado aeropuerto–Miraflores (45 a 60 min), retiro del kit en la Expo Maratón (con pasaporte o DNI) y cena de carbohidratos cerca del Parque Kennedy.</p><span class="where">Lima</span></div></article>
+    <article class="day" style="--c:var(--lima)"><div class="d">2<small>Sáb 22/5</small></div><div><h3>Activación y Barranco</h3><p>Trote suave de 20 min por el Malecón de Miraflores. Almuerzo de ceviche sin picante (Punto Azul o Canta Rana), paseo tranquilo por el Puente de los Suspiros en Barranco y cena temprana de carbohidratos.</p><span class="where">Lima</span></div></article>
+    <article class="day race"><div class="d">3<small>Dom 23/5</small></div><div><h3>Día de carrera, 21K Lima</h3><p>Largada a las 06:00 en Parque Kennedy. Almuerzo de festejo (Panchita o Isolina) y tarde de descanso por el malecón o el Centro Histórico de Lima.</p><span class="where">Lima</span></div></article>
+    <article class="day" style="--c:var(--valle)"><div class="d">4<small>Lun 24/5</small></div><div><h3>Vuelo a Cusco y Valle Sagrado</h3><p>Vuelo matutino a Cusco y traslado directo a Ollantaytambo para almorzar y aclimatarte. Tren por la tarde a Aguas Calientes.</p><span class="where">Ollantaytambo → Aguas Calientes</span></div></article>
+    <article class="day" style="--c:var(--valle)"><div class="d">5<small>Mar 25/5</small></div><div><h3>Machu Picchu y regreso a Cusco</h3><p>Bus al amanecer y recorrido por la ciudadela. Reservá el Circuito 2 con 3 a 4 meses de anticipación en <a href="http://tuboleto.cultura.pe/" target="_blank" rel="noopener">tuboleto.cultura.pe</a> (S/ 163, ~USD 48). Almuerzo en Aguas Calientes, tren de vuelta a Ollantaytambo y traslado a Cusco.</p><span class="where">Machu Picchu → Cusco</span></div></article>
+    <article class="day" style="--c:var(--cusco)"><div class="d">6<small>Mié 26/5</small></div><div><h3>Cusco histórico</h3><p>Mañana en Plaza de Armas, Catedral (S/ 40), barrio de San Blas y Qorikancha (S/ 20). Tarde en Sacsayhuamán, Q'enqo, Puka Pukara y Tambomachay con el Boleto Turístico Integral (S/ 130, ~USD 38).</p><span class="where">Cusco</span></div></article>
+    <article class="day" style="--c:var(--cusco)"><div class="d">7<small>Jue 27/5</small></div><div><h3>Maras, Moray y Chinchero</h3><p>Andenes circulares de Moray, Salineras de Maras (entrada S/ 20) y centro textil de Chinchero.</p><span class="where">Cusco</span></div></article>
+    <article class="day" style="--c:var(--cusco)"><div class="d">8<small>Vie 28/5</small></div><div><h3>Montaña de 7 Colores</h3><p>Excursión full day a Vinicunca (5.036 m, entrada S/ 25), ya aclimatado y con las piernas recuperadas. La alternativa es un día libre de compras de tejidos y masajes deportivos. Cena de despedida.</p><span class="where">Cusco</span></div></article>
+    <article class="day" style="--c:var(--lima)"><div class="d">9<small>Sáb 29/5</small></div><div><h3>Regreso a Buenos Aires</h3><p>Vuelo Cusco–Lima a la mañana y conexión internacional a Buenos Aires. Dejá entre 3,5 y 4 horas de margen entre ambos vuelos por demoras de clima en la sierra.</p><span class="where">Cusco → Lima → Buenos Aires</span></div></article>
+  </div>
+</div></section>
+
+<section class="tab" id="hoteles"><div class="wrap">
+  <div class="sh"><span class="k">KM 18</span><h2>Dónde dormir</h2></div>
+  <div class="hot">
+    <div class="hc"><div class="city">Lima · 3 noches</div><div class="zone">Miraflores, cerca de la largada. Vie 21 a lun 24.</div>
+      <div class="ho"><div><b>Hotel Las Palmas</b><small>por noche</small></div><span>~USD 65</span></div>
+      <div class="ho"><div><b>qema Lima</b><small>por noche</small></div><span>~USD 55</span></div></div>
+    <div class="hc"><div class="city">Aguas Calientes · 1 noche</div><div class="zone">Lun 24 a mar 25.</div>
+      <div class="ho"><div><b>A definir</b><small>sin hotel elegido todavía</small></div><span>—</span></div></div>
+    <div class="hc"><div class="city">Cusco · 4 noches</div><div class="zone">Centro Histórico. Mar 25 a sáb 29.</div>
+      <div class="ho"><div><b>Tierra Viva Cusco Centro</b><small>por noche</small></div><span>~USD 85</span></div>
+      <div class="ho"><div><b>MOAF Cusco Boutique</b><small>por noche</small></div><span>~USD 105</span></div></div>
+  </div>
+</div></section>
+
+<section class="tab" id="presupuesto"><div class="wrap">
+  <div class="sh"><span class="k">KM 20</span><h2>Presupuesto</h2></div>
+  <p style="margin:0 0 14px;color:var(--muted)">Por persona, en base doble, en dólares. La barra va de 0 a USD 600 y muestra el rango de cada rubro.</p>
+  <div class="bt">
+    <div class="br"><div><b>Vuelo internacional</b><small>BUE–LIM–BUE, directo ~4 h 50 min</small></div><div class="bar"><i style="left:58.3%;width:41.7%"></i></div><div class="m">350 – 600</div></div>
+    <div class="br"><div><b>Inscripción 21K</b><small>S/ 239 + cargo de ticketera</small></div><div class="bar"><i style="left:10.8%;width:1.2%"></i></div><div class="m">65 – 70</div></div>
+    <div class="br"><div><b>Alojamiento, 8 noches</b><small>3 Lima + 1 Aguas Calientes + 4 Cusco</small></div><div class="bar"><i style="left:51.7%;width:23.3%"></i></div><div class="m">310 – 450</div></div>
+    <div class="br"><div><b>Vuelos internos</b><small>LIM–CUZ–LIM, 1 h 20 min</small></div><div class="bar"><i style="left:23.3%;width:16.7%"></i></div><div class="m">140 – 240</div></div>
+    <div class="br"><div><b>Trenes y traslados</b><small>Ollantaytambo ida y vuelta, vans y taxis</small></div><div class="bar"><i style="left:28.3%;width:10%"></i></div><div class="m">170 – 230</div></div>
+    <div class="br"><div><b>Entradas y excursiones</b><small>Machu Picchu, Boleto Turístico, Maras, Vinicunca</small></div><div class="bar"><i style="left:21.7%;width:6.7%"></i></div><div class="m">130 – 170</div></div>
+    <div class="br"><div><b>Comidas y traslados urbanos</b><small>9 días: almuerzos, cenas, taxis y buses</small></div><div class="bar"><i style="left:58.3%;width:25%"></i></div><div class="m">350 – 500</div></div>
+  </div>
+  <div class="tot"><span class="a">Total del viaje</span><span class="b">USD 1.515 – 2.260</span><small>Todo incluido desde Buenos Aires, por persona.</small></div>
+</div></section>
+
+<section class="tab" id="reservas"><div class="wrap">
+  <div class="sh"><span class="k">KM 21</span><h2>Para reservar</h2></div>
+  <ul class="ck" id="ck">
+    <li><label><input type="checkbox" data-k="insc"><div><b>Inscribirse a los 21K</b><span>Compra online en Lima 42K o Eventrid, S/ 239. No tiene cambios ni reembolsos.</span></div></label></li>
+    <li><label><input type="checkbox" data-k="mp"><div><b>Reservar Machu Picchu, Circuito 2, para el 25/5</b><span>Se saca con 3 a 4 meses de anticipación, o sea entre fines de enero y fines de febrero de 2027. S/ 163.</span></div></label></li>
+    <li><label><input type="checkbox" data-k="vint"><div><b>Vuelos Buenos Aires–Lima y Lima–Cusco–Lima</b><span>Cusco–Lima el sábado 29 a la mañana, con 3,5 a 4 horas de margen antes del vuelo a Buenos Aires.</span></div></label></li>
+    <li><label><input type="checkbox" data-k="tren"><div><b>Tren Ollantaytambo–Aguas Calientes</b><span>Ida el lunes 24 a la tarde, vuelta el martes 25 (PeruRail o Inca Rail).</span></div></label></li>
+    <li><label><input type="checkbox" data-k="hot"><div><b>Hoteles en Lima, Aguas Calientes y Cusco</b><span>Falta elegir el de Aguas Calientes.</span></div></label></li>
+    <li><label><input type="checkbox" data-k="kit"><div><b>Llevar pasaporte o DNI para retirar el kit</b><span>Expo Maratón, viernes 21.</span></div></label></li>
+  </ul>
+</div></section>
+</main>
+
+<footer><div class="wrap">Precios y horarios son los que juntaste, en dólares y soles aproximados. Confirmalos antes de reservar.</div></footer>
+
+<script>
+(function(){
+  var ids=['inicio','carrera','traslados','itinerario','hoteles','presupuesto','reservas'];
+  var titles={inicio:null,carrera:'La carrera',traslados:'Traslados',itinerario:'Itinerario',hoteles:'Hoteles',presupuesto:'Presupuesto',reservas:'Reservas'};
+  var h1=document.querySelector('.hero h1'),h1home=h1.innerHTML;
+  function show(){
+    var id=(location.hash||'').replace('#','');
+    if(ids.indexOf(id)<0)id='inicio';
+    document.body.setAttribute('data-tab',id);
+    ids.forEach(function(k){document.getElementById(k).classList.toggle('on',k===id)});
+    document.querySelectorAll('.tabs a').forEach(function(a){
+      if(a.getAttribute('href')==='#'+id){a.setAttribute('aria-current','page');a.scrollIntoView({block:'nearest',inline:'center'})}else a.removeAttribute('aria-current');
+    });
+    h1.innerHTML=id==='inicio'?h1home:'Lima <span>21K</span> · '+titles[id];
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',show);
+  show();
+
+  var race=new Date('2027-05-23T06:00:00-05:00');
+  document.getElementById('dias').textContent=Math.max(0,Math.ceil((race-new Date())/86400000));
+
+  var boxes=document.querySelectorAll('#ck input'),saved={};
+  try{saved=JSON.parse(localStorage.getItem('lima21k-ck')||'{}')}catch(e){}
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.dataset.k];
+    b.addEventListener('change',function(){
+      saved[b.dataset.k]=b.checked;
+      try{localStorage.setItem('lima21k-ck',JSON.stringify(saved))}catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
